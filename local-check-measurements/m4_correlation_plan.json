@@ -1,0 +1,104 @@
+{
+  "op": "project",
+  "columns": [
+    "Correlated.id",
+    "Correlated.pad",
+    "Partner.pad"
+  ],
+  "child": {
+    "op": "project",
+    "columns": [
+      "Correlated.id",
+      "Correlated.pad",
+      "Partner.pad"
+    ],
+    "child": {
+      "op": "project",
+      "columns": [
+        "Partner.pad",
+        "Correlated.id",
+        "Correlated.pad"
+      ],
+      "child": {
+        "op": "hash_join",
+        "condition": "Correlated.id = Partner.id",
+        "left": {
+          "op": "seqscan",
+          "table": "Partner",
+          "est_rows": 800.0,
+          "est_pages": 43.0,
+          "est_width": 206.0,
+          "est_cost": 43.0
+        },
+        "right": {
+          "op": "project",
+          "columns": [
+            "Correlated.id",
+            "Correlated.pad"
+          ],
+          "child": {
+            "op": "filter",
+            "condition": "Correlated.a < 60",
+            "child": {
+              "op": "project",
+              "columns": [
+                "Correlated.id",
+                "Correlated.a",
+                "Correlated.pad"
+              ],
+              "child": {
+                "op": "filter",
+                "condition": "Correlated.b < 60",
+                "child": {
+                  "op": "seqscan",
+                  "table": "Correlated",
+                  "est_rows": 1000.0,
+                  "est_pages": 56.0,
+                  "est_width": 214.0,
+                  "est_cost": 56.0
+                },
+                "est_rows": 600.0,
+                "est_pages": 32.0,
+                "est_width": 214.0,
+                "est_cost": 56.0
+              },
+              "est_rows": 600.0,
+              "est_pages": 31.0,
+              "est_width": 206.49122807017545,
+              "est_cost": 56.0
+            },
+            "est_rows": 360.0,
+            "est_pages": 19.0,
+            "est_width": 206.49122807017545,
+            "est_cost": 56.0
+          },
+          "est_rows": 360.0,
+          "est_pages": 18.0,
+          "est_width": 198.9824561403509,
+          "est_cost": 56.0
+        },
+        "est_rows": 360.0,
+        "est_pages": 36.0,
+        "est_width": 404.9824561403509,
+        "est_cost": 221.0
+      },
+      "est_rows": 360.0,
+      "est_pages": 35.0,
+      "est_width": 397.3412777226084,
+      "est_cost": 221.0
+    },
+    "est_rows": 360.0,
+    "est_pages": 35.0,
+    "est_width": 397.3412777226084,
+    "est_cost": 221.0
+  },
+  "aliases": [
+    "Correlated.id",
+    "Correlated.pad",
+    "other"
+  ],
+  "est_rows": 360.0,
+  "est_pages": 35.0,
+  "est_width": 397.3412777226084,
+  "est_cost": 221.0
+}

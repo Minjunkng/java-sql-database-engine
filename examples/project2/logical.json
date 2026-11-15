@@ -1,0 +1,1 @@
+{"op":"project","columns":["e.name","d.title"],"child":{"op":"select","condition":"e.age > 30","child":{"op":"join","condition":"e.did = d.did","left":{"op":"rename","to":"e","child":{"op":"scan","table":"Emp"}},"right":{"op":"rename","to":"d","child":{"op":"scan","table":"Dept"}}}}}

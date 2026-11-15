@@ -1,0 +1,103 @@
+Consolidated correction validation — 2026-11-15
+Command: make test
+
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+python3 -m unittest discover -s tests -v
+test_01_adjacent_tokens (test_assignment.RequiredCases.test_01_adjacent_tokens) ... ok
+test_02_spacing_same_tree (test_assignment.RequiredCases.test_02_spacing_same_tree) ... ok
+test_03_maximal_munch (test_assignment.RequiredCases.test_03_maximal_munch) ... ok
+test_04_negative_number (test_assignment.RequiredCases.test_04_negative_number) ... ok
+test_05_parenthesis_inside_string (test_assignment.RequiredCases.test_05_parenthesis_inside_string) ... ok
+test_06_comma_inside_string (test_assignment.RequiredCases.test_06_comma_inside_string) ... ok
+test_07_doubled_quote (test_assignment.RequiredCases.test_07_doubled_quote) ... ok
+test_08_keyword_named_attribute (test_assignment.RequiredCases.test_08_keyword_named_attribute) ... ok
+test_09_unterminated_string (test_assignment.RequiredCases.test_09_unterminated_string) ... ok
+test_10_set_grouping (test_assignment.RequiredCases.test_10_set_grouping) ... ok
+test_11_minus_associativity_changes_answer (test_assignment.RequiredCases.test_11_minus_associativity_changes_answer) ... ok
+test_12_not_and_or (test_assignment.RequiredCases.test_12_not_and_or) ... ok
+test_13_and_before_or (test_assignment.RequiredCases.test_13_and_before_or) ... ok
+test_14_nested_unary (test_assignment.RequiredCases.test_14_nested_unary) ... ok
+test_15_explicit_parentheses (test_assignment.RequiredCases.test_15_explicit_parentheses) ... ok
+test_16_missing_parenthesis (test_assignment.RequiredCases.test_16_missing_parenthesis) ... ok
+test_17_empty_project (test_assignment.RequiredCases.test_17_empty_project) ... ok
+test_18_compare_columns (test_assignment.RequiredCases.test_18_compare_columns) ... ok
+test_19_theta_join_qualified_did (test_assignment.RequiredCases.test_19_theta_join_qualified_did) ... ok
+test_20_self_join_using_rename (test_assignment.RequiredCases.test_20_self_join_using_rename) ... ok
+test_21_incompatible_union (test_assignment.RequiredCases.test_21_incompatible_union) ... ok
+test_22_number_string_comparison_error (test_assignment.RequiredCases.test_22_number_string_comparison_error) ... ok
+test_23_project_deduplication (test_assignment.RequiredCases.test_23_project_deduplication) ... ok
+test_24_repeated_projection_error (test_assignment.RequiredCases.test_24_repeated_projection_error) ... ok
+test_25_empty_result_shows_schema (test_assignment.RequiredCases.test_25_empty_result_shows_schema) ... ok
+test_all_set_operators_and_left_schema (test_assignment.RequiredCases.test_all_set_operators_and_left_schema) ... ok
+test_boolean_truth_values (test_assignment.RequiredCases.test_boolean_truth_values) ... ok
+test_decimal_order_and_empty_relation_unknown (test_assignment.RequiredCases.test_decimal_order_and_empty_relation_unknown) ... ok
+test_definition_arity_and_mixed_types (test_assignment.RequiredCases.test_definition_arity_and_mixed_types) ... ok
+test_input_duplicates_and_rename_collision (test_assignment.RequiredCases.test_input_duplicates_and_rename_collision) ... ok
+test_join_and_select_counters (test_assignment.RequiredCases.test_join_and_select_counters) ... ok
+test_keyword_not_and_data_strings (test_assignment.RequiredCases.test_keyword_not_and_data_strings) ... ok
+test_non_equality_theta_join (test_assignment.RequiredCases.test_non_equality_theta_join) ... ok
+test_set_types_numeric_canonicalization (test_assignment.RequiredCases.test_set_types_numeric_canonicalization) ... ok
+test_unknown_and_ambiguous_names (test_assignment.RequiredCases.test_unknown_and_ambiguous_names) ... ok
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+test_aggregate_errors (test_project2.DatabaseTests.test_aggregate_errors) ... ok
+test_alias_self_join_and_subquery (test_project2.DatabaseTests.test_alias_self_join_and_subquery) ... ok
+test_all_fifteen_frontend_cases_four_table_forms (test_project2.DatabaseTests.test_all_fifteen_frontend_cases_four_table_forms) ... ok
+test_all_join_algorithms_duplicate_pairs (test_project2.DatabaseTests.test_all_join_algorithms_duplicate_pairs) ... ok
+test_csv_utf8_and_restart (test_project2.DatabaseTests.test_csv_utf8_and_restart) ... ok
+test_different_varchar_lengths_in_set_operations (test_project2.DatabaseTests.test_different_varchar_lengths_in_set_operations) ... ok
+test_early_close_blockers_and_trace_isolation (test_project2.DatabaseTests.test_early_close_blockers_and_trace_isolation) ... ok
+test_global_empty_aggregates (test_project2.DatabaseTests.test_global_empty_aggregates) ... ok
+test_group_where_having_placement (test_project2.DatabaseTests.test_group_where_having_placement) ... ok
+test_hash_and_sort_distinct_group (test_project2.DatabaseTests.test_hash_and_sort_distinct_group) ... ok
+test_histogram_edges_and_cost_formula (test_project2.DatabaseTests.test_histogram_edges_and_cost_formula) ... ok
+test_inequality_join (test_project2.DatabaseTests.test_inequality_join) ... ok
+test_library_layers_and_json (test_project2.DatabaseTests.test_library_layers_and_json) ... ok
+test_limit_stops_pulling (test_project2.DatabaseTests.test_limit_stops_pulling) ... ok
+test_name_errors (test_project2.DatabaseTests.test_name_errors) ... ok
+test_numeric_aggregate_having_and_comment_explain (test_project2.DatabaseTests.test_numeric_aggregate_having_and_comment_explain) ... ok
+test_opt_plan_direct_execution_and_determinism (test_project2.DatabaseTests.test_opt_plan_direct_execution_and_determinism) ... ok
+test_order_by_unselected_and_alias (test_project2.DatabaseTests.test_order_by_unselected_and_alias) ... ok
+test_policy_example_and_determinism (test_project2.DatabaseTests.test_policy_example_and_determinism) ... ok
+test_projection_bags_and_distinct (test_project2.DatabaseTests.test_projection_bags_and_distinct) ... ok
+test_random_reference_queries (test_project2.DatabaseTests.test_random_reference_queries) ... ok
+test_rewrites_preserve_bags (test_project2.DatabaseTests.test_rewrites_preserve_bags) ... ok
+test_sort_eighty_pages_at_four_frames_and_skew (test_project2.DatabaseTests.test_sort_eighty_pages_at_four_frames_and_skew) ... ok
+test_spilled_hash_group_and_distinct (test_project2.DatabaseTests.test_spilled_hash_group_and_distinct) ... ok
+test_star_three_tables (test_project2.DatabaseTests.test_star_three_tables) ... ok
+test_statistics_idempotent_exact (test_project2.DatabaseTests.test_statistics_idempotent_exact) ... ok
+test_storage_contracts (test_project2.DatabaseTests.test_storage_contracts) ... ok
+test_type_error_and_lexing (test_project2.DatabaseTests.test_type_error_and_lexing) ... ok
+test_union_all_and_set_semantics (test_project2.DatabaseTests.test_union_all_and_set_semantics) ... ok
+test_unknown_physical_columns_and_schema (test_project2.DatabaseTests.test_unknown_physical_columns_and_schema) ... ok
+test_01_constant_false_on_is_preserved (test_review_fixes.ReviewRegressions.test_01_constant_false_on_is_preserved) ... ok
+test_02_single_input_on_is_preserved (test_review_fixes.ReviewRegressions.test_02_single_input_on_is_preserved) ... ok
+test_03_three_relation_or_can_be_planned (test_review_fixes.ReviewRegressions.test_03_three_relation_or_can_be_planned) ... ok
+test_04_filter_above_global_count_stays_above_it (test_review_fixes.ReviewRegressions.test_04_filter_above_global_count_stays_above_it) ... ok
+test_05_sort_supports_valid_wide_rows_at_four_frames (test_review_fixes.ReviewRegressions.test_05_sort_supports_valid_wide_rows_at_four_frames) ... ok
+test_06_table_name_cannot_alias_catalog_backing_file (test_review_fixes.ReviewRegressions.test_06_table_name_cannot_alias_catalog_backing_file) ... ok
+test_07_bad_mode_names_node_and_field (test_review_fixes.ReviewRegressions.test_07_bad_mode_names_node_and_field) ... ok
+test_08_algebra_adapter_resolves_unqualified_projection (test_review_fixes.ReviewRegressions.test_08_algebra_adapter_resolves_unqualified_projection) ... ok
+test_09_bag_api_intersection_agrees_with_its_set_logical_plan (test_review_fixes.ReviewRegressions.test_09_bag_api_intersection_agrees_with_its_set_logical_plan) ... ok
+test_10_bag_api_difference_agrees_with_its_set_logical_plan (test_review_fixes.ReviewRegressions.test_10_bag_api_difference_agrees_with_its_set_logical_plan) ... ok
+test_11_join_cost_includes_producing_filtered_inputs (test_review_fixes.ReviewRegressions.test_11_join_cost_includes_producing_filtered_inputs) ... ok
+test_case_distinct_names_remain_distinct_on_supporting_filesystems (test_review_fixes.ReviewRegressions.test_case_distinct_names_remain_distinct_on_supporting_filesystems) ... ok
+test_compound_query_keeps_module_three_block_clause_scope (test_review_fixes.ReviewRegressions.test_compound_query_keeps_module_three_block_clause_scope) ... ok
+test_empty_aggregate_failure_precedes_json_output (test_review_fixes.ReviewRegressions.test_empty_aggregate_failure_precedes_json_output) ... ok
+test_join_predicates_survive_disabled_rewrites (test_review_fixes.ReviewRegressions.test_join_predicates_survive_disabled_rewrites) ... ok
+test_metadata_file_alias_is_refused (test_review_fixes.ReviewRegressions.test_metadata_file_alias_is_refused) ... ok
+test_packed_sort_merges_maximum_width_records_and_releases_pages (test_review_fixes.ReviewRegressions.test_packed_sort_merges_maximum_width_records_and_releases_pages) ... ok
+test_projection_demand_crosses_join_order_restoration (test_review_fixes.ReviewRegressions.test_projection_demand_crosses_join_order_restoration) ... ok
+test_projection_demand_preserves_full_tuple_set_identity (test_review_fixes.ReviewRegressions.test_projection_demand_preserves_full_tuple_set_identity) ... ok
+test_projection_demand_preserves_union_positions_and_aliases (test_review_fixes.ReviewRegressions.test_projection_demand_preserves_union_positions_and_aliases) ... ok
+test_reserved_name_rejected_by_sql_check_and_compile (test_review_fixes.ReviewRegressions.test_reserved_name_rejected_by_sql_check_and_compile) ... ok
+test_table_file_alias_is_refused_without_mutating_original (test_review_fixes.ReviewRegressions.test_table_file_alias_is_refused_without_mutating_original) ... ok
+test_default_provenance_is_custom (test_trace_runner.TraceRunnerChecks.test_default_provenance_is_custom) ... ok
+test_missing_input_is_not_replaced_by_a_synthetic_trace (test_trace_runner.TraceRunnerChecks.test_missing_input_is_not_replaced_by_a_synthetic_trace) ... ok
+test_three_supplied_files_do_not_become_five (test_trace_runner.TraceRunnerChecks.test_three_supplied_files_do_not_become_five) ... ok
+
+----------------------------------------------------------------------
+Ran 90 tests in 61.982s
+
+OK

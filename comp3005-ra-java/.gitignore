@@ -1,5 +1,0 @@
-build/
-.bench/
-.video/
-__pycache__/
-*.pyc

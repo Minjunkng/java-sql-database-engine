@@ -1,0 +1,9 @@
+{
+  "workload": "deterministic local synthetic workload; instructor files not supplied",
+  "queries": 20,
+  "nodes_with_finite_q_error": 136,
+  "median_q_error": 1.0,
+  "worst_finite_q_error": 75.0,
+  "infinite_q_errors": 0,
+  "all_peak_frames_within_budget": true
+}

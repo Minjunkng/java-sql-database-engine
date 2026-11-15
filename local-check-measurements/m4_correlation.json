@@ -1,0 +1,12 @@
+{
+  "query": "SELECT Correlated.id, Correlated.pad, Partner.pad AS other FROM Correlated JOIN Partner ON Correlated.id = Partner.id WHERE Correlated.a < 60 AND Correlated.b < 60",
+  "frames": 8,
+  "chosen": "hash_join",
+  "measured_better": "sort_merge_join",
+  "io": {
+    "nested_loop_join": 909,
+    "hash_join": 1687,
+    "sort_merge_join": 807
+  },
+  "explanation": "Exact single-column histograms do not record that a=b. The conjunction estimator multiplies two identical marginal probabilities. Alternatives retain identical pushdowns; measured costs also include spool and overflow overhead omitted by the textbook cost model. The experiment exposes both limitations; it does not attribute the entire I/O gap to independence alone."
+}

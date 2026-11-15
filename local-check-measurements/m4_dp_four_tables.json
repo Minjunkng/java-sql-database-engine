@@ -1,0 +1,234 @@
+[
+  {
+    "subset": [
+      0
+    ],
+    "plan": {
+      "op": "seqscan",
+      "table": "Emp"
+    },
+    "cost": 22.0
+  },
+  {
+    "subset": [
+      1
+    ],
+    "plan": {
+      "op": "seqscan",
+      "table": "Dept"
+    },
+    "cost": 1.0
+  },
+  {
+    "subset": [
+      2
+    ],
+    "plan": {
+      "op": "seqscan",
+      "table": "Other"
+    },
+    "cost": 1.0
+  },
+  {
+    "subset": [
+      3
+    ],
+    "plan": {
+      "op": "seqscan",
+      "table": "Tiny"
+    },
+    "cost": 1.0
+  },
+  {
+    "subset": [
+      0,
+      1
+    ],
+    "cost": 23.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Emp.dept = Dept.id",
+      "left": {
+        "op": "seqscan",
+        "table": "Dept"
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Emp"
+      }
+    }
+  },
+  {
+    "subset": [
+      0,
+      2
+    ],
+    "cost": 23.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Emp.id = Other.id",
+      "left": {
+        "op": "seqscan",
+        "table": "Other"
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Emp"
+      }
+    }
+  },
+  {
+    "subset": [
+      1,
+      2
+    ],
+    "cost": null,
+    "plan": "no predicate, skipped"
+  },
+  {
+    "subset": [
+      0,
+      3
+    ],
+    "cost": null,
+    "plan": "no predicate, skipped"
+  },
+  {
+    "subset": [
+      1,
+      3
+    ],
+    "cost": null,
+    "plan": "no predicate, skipped"
+  },
+  {
+    "subset": [
+      2,
+      3
+    ],
+    "cost": 2.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Other.id = Tiny.id",
+      "left": {
+        "op": "seqscan",
+        "table": "Tiny"
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Other"
+      }
+    }
+  },
+  {
+    "subset": [
+      0,
+      1,
+      2
+    ],
+    "cost": 26.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Emp.dept = Dept.id",
+      "left": {
+        "op": "nested_loop_join",
+        "condition": "Emp.id = Other.id",
+        "left": {
+          "op": "seqscan",
+          "table": "Other"
+        },
+        "right": {
+          "op": "seqscan",
+          "table": "Emp"
+        }
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Dept"
+      }
+    }
+  },
+  {
+    "subset": [
+      0,
+      1,
+      3
+    ],
+    "cost": null,
+    "plan": "no predicate, skipped"
+  },
+  {
+    "subset": [
+      0,
+      2,
+      3
+    ],
+    "cost": 25.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Emp.id = Other.id",
+      "left": {
+        "op": "nested_loop_join",
+        "condition": "Other.id = Tiny.id",
+        "left": {
+          "op": "seqscan",
+          "table": "Tiny"
+        },
+        "right": {
+          "op": "seqscan",
+          "table": "Other"
+        }
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Emp"
+      }
+    }
+  },
+  {
+    "subset": [
+      1,
+      2,
+      3
+    ],
+    "cost": null,
+    "plan": "no predicate, skipped"
+  },
+  {
+    "subset": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cost": 27.0,
+    "plan": {
+      "op": "nested_loop_join",
+      "condition": "Emp.dept = Dept.id",
+      "left": {
+        "op": "nested_loop_join",
+        "condition": "Emp.id = Other.id",
+        "left": {
+          "op": "nested_loop_join",
+          "condition": "Other.id = Tiny.id",
+          "left": {
+            "op": "seqscan",
+            "table": "Tiny"
+          },
+          "right": {
+            "op": "seqscan",
+            "table": "Other"
+          }
+        },
+        "right": {
+          "op": "seqscan",
+          "table": "Emp"
+        }
+      },
+      "right": {
+        "op": "seqscan",
+        "table": "Dept"
+      }
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "overview_counts": {
+    "published": 3,
+    "hidden": 2
+  },
+  "module_1_counts": {
+    "published": 5,
+    "hidden": 2
+  },
+  "bundled_instructor_trace_files": [],
+  "instructor_trace_results": "pending: instructor trace files were not attached",
+  "seed": 3005,
+  "synthetic_traces": [
+    {
+      "name": "cycle6",
+      "path": "synthetic_traces/cycle6.txt",
+      "sha256": "f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b",
+      "page_requests": 1200,
+      "source": "synthetic"
+    },
+    {
+      "name": "hotset",
+      "path": "synthetic_traces/hotset.txt",
+      "sha256": "486f9a4e7572b301a4683c71e03771bb577ce5f62db5bb6eb61f93595cc81f35",
+      "page_requests": 1200,
+      "source": "synthetic"
+    },
+    {
+      "name": "sequential80x10",
+      "path": "synthetic_traces/sequential80x10.txt",
+      "sha256": "ce2950314f7883976023895ee225dd3f806813699846500a3e85d5da1d5ec5cb",
+      "page_requests": 800,
+      "source": "synthetic"
+    },
+    {
+      "name": "uniform200",
+      "path": "synthetic_traces/uniform200.txt",
+      "sha256": "4bea0c074be187593ebb504edfaea2bf383750fded0adf2d60aef3e072e268ac",
+      "page_requests": 1200,
+      "source": "synthetic"
+    },
+    {
+      "name": "alternating",
+      "path": "synthetic_traces/alternating.txt",
+      "sha256": "9df1b549d4c3f007189df241e2f08cdb5b880c25897405e7bae92736088f2351",
+      "page_requests": 1200,
+      "source": "synthetic"
+    }
+  ]
+}

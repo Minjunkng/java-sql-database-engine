@@ -1,0 +1,151 @@
+REPLACEMENT FILES — COMP 3005 PROJECT 2
+2026-11-15
+
+APPLYING THIS ZIP
+
+Extract the ZIP contents into your existing comp3005-ra-java project directory,
+keeping the relative paths and allowing the listed files to be replaced.
+The ZIP contains changed/new files only, not a complete standalone project.
+It is cumulative against the original uploaded ZIP and supersedes earlier
+replacement ZIPs. No earlier patch needs to be applied separately.
+
+From the project directory, run:
+
+  make clean all test
+
+This removes stale classes before compiling the replacement sources. The
+project's wrappers otherwise reuse an existing build/.compiled marker.
+An updated project2.jar is included; you can also run it directly:
+
+  java -jar project2.jar --help
+
+Apply the changed Java sources together: the packed-sort correction uses new
+Data helpers and Storage cursor methods. PATCH_MANIFEST.json lists the files
+with their original and replacement SHA-256 hashes. The manifest does not hash
+itself. Unchanged source files and existing database contents are not included.
+
+FINDINGS RECHECKED AGAINST THE NEW MODULE DOCUMENTS
+
+All nine confirmed findings remain valid. The corrections are:
+
+F01  Preserve constant and single-input JOIN ON predicates during enumeration.
+     M2 2.7 accepts any condition; M4 rewrites/enumeration must preserve it.
+     Predicates such as ON 1=0 now produce zero rows, not a cross product.
+
+F02  Keep constant filters above keyless/global grouping. M2 2.6 explicitly
+     produces one global-count row on empty input, so pushing a false filter
+     below that grouping changes the result. The rule-5 guard now excludes it.
+
+F03  Allow intermediate Cartesian subsets when a predicate needs three or
+     more relations before it can be evaluated. M4 section 5 permits a
+     predicate-free pairing when no usable alternative exists. Ordinary
+     connected binary graphs still skip disconnected subsets as in the example.
+
+F04  Store sort runs as charged packed records and merge directly from pinned
+     pool pages. M2 requires B=4 support and bounded working data. Two accepted
+     512-INT rows now sort at B=4; a separate test merges maximum-size 4084-byte
+     records and checks page/pin cleanup after LIMIT stops early.
+
+F05  Reject the exact table name catalog before mutation. M1 section 1 requires
+     both <table>.db and catalog.db, so that name would alias the metadata file.
+     Storage creation and SQL compile/check now agree on the reserved name.
+
+F06  Validate mode types before casting. Null, numbers, booleans, arrays,
+     objects, and unsupported strings produce a diagnostic naming the node
+     and mode field, as M2 section 4 requires.
+
+F07  Canonicalize legacy unqualified names before optimizer name-set matching.
+     This repairs the Bonus 1 adapter path and follows the qualification
+     invariant used by M3. Existing aliases and aggregate result names survive.
+
+F08  Deduplicate the legacy bag API's plain intersection/difference results.
+     M2 2.10 and M3 section 4 explicitly give these operators set semantics.
+     Direct evaluation now agrees with their serialized logical plans.
+
+F09  Include scan-production work when join inputs shrink after filtering or
+     projection, and repeat it for a restarted BNL inner. The primitive BNL,
+     hash, sort, and merge-join formulas from M4 section 4 remain unchanged.
+     M4's DP example requires cumulative prior work, rather than treating all
+     input rows/pages as already available for free. Its winner remains 530.
+
+FOLLOW-UP CORRECTIONS INCLUDED IN THIS SAME ZIP
+
+F10  Reject a table filename that resolves to an existing table file or to
+     catalog.db before allocating pages or changing catalog entries. This
+     prevents case-insensitive filename collisions and existing-file aliases.
+     Tests simulate aliases with hard links and verify original data survives;
+     native Windows execution was not available. Case-distinct names remain
+     supported when the filesystem can represent them as different files.
+
+F11  Fetch the first execution result before writing the JSON prefix. Undefined
+     SUM/AVG/MIN/MAX on empty input now fail with empty stdout and one stderr
+     error line; COUNT still returns zero. This covers first-pull failures.
+     Output remains streamed, so an error after rows have already been emitted
+     can still interrupt a response.
+
+F12  Propagate demand through every projection, including those inserted to
+     restore column order after join enumeration. Unused columns are removed
+     after filtering. Preserve output aliases, duplicate selected sources,
+     union_all positional mapping, and full-tuple set identity.
+
+TRACE INPUTS AND THE PUBLIC/HIDDEN COUNT CONFLICT
+
+The overview describes three published traces plus two hidden; M1 describes
+five published plus two hidden. No instructor trace files were attached. The
+five bundled files are explicitly synthetic tests with hashes and generated
+measurements, not replacements for unavailable instructor traces. See
+TRACE_STATUS.txt, measurements/trace_provenance.json, and the README in
+measurements/synthetic_traces. Official results remain pending.
+
+tools/run_traces.py measures exactly the files passed to it under both policies
+and the requested budgets. It accepts three files without inventing two more,
+records hashes and declared provenance, and rejects missing files. The actual
+instructor files can be measured later; hidden grading files cannot be inferred.
+
+THE COMPOUND-QUERY QUESTION IS RESOLVED
+
+The earlier review recorded ORDER BY/LIMIT after a UNION as a question, not as
+one of the nine confirmed defects. M3 sections 2 and 5 explicitly apply set
+operators between complete SELECT blocks. The original final-block behavior
+is therefore correct for this assignment and is preserved. A regression checks
+that behavior instead of imposing PostgreSQL's compound-query interpretation.
+
+EXISTING SPECIFICATION QUALIFICATIONS
+
+* The alternative in M4's worked DP example is 410 + 40 + ceil(40/30)*100 = 650,
+  although its printed total is 550. The selected winner is still 530. Tests
+  preserve the formula and the correct arithmetic.
+* DISTINCT above grouping is redundant when every grouping key survives the
+  projection. It can still be necessary when only aggregates are projected.
+  Existing correct duplicate elimination in that case has been preserved.
+* The largest physically insertable record is 4084 bytes once the first
+  four-byte slot is included. M1's looser 4088-byte statement does not provide
+  room for that slot. Overflow pages remain outside the project scope.
+* M2 permits a documented division of frames across a plan. Sort retains the
+  project's conservative B-2 run/merge share and counted phase spools. Its
+  measured passes/I/O can differ from the full-B textbook baseline; the
+  regenerated reports show those differences rather than adjusting counters.
+* M4's explain sketch shows a filter's own cost as zero, while its DP table
+  accumulates prior production. This implementation documents est_cost as
+  cumulative. No formula is changed to match a particular measured result.
+
+VERIFICATION
+
+make test: 90 tests passed, including all 65 original tests, 22 review regression
+methods, and 3 trace-runner checks. TEST_RESULTS.txt contains the actual output. The Java optimizer
+checks also exercise the published join formulas, repeated-inner accounting,
+and the 530-cost M4 DP example.
+
+The deterministic local benchmark was rerun for M1/M2/M4, including the 20-query
+synthetic workload and sorting 80 pages with four frames. Every measured peak
+was within its frame budget. The correlation experiment was rerun as well.
+Reports and affected CSV/JSON/plot files were regenerated from those runs.
+
+The application JAR was rebuilt for Java 17. Its application class bytes are
+checked against the tested build during packaging. The patch is also checked
+by applying it to a fresh extraction of the uploaded project.
+
+The four documents reference separate full JSON schemas, sample catalogs,
+official trace files, and instructor workloads that were not attached. These
+checks establish the fixes and the supplied-document examples; they do not
+claim completion of those unavailable external grading runs.

@@ -1,0 +1,8 @@
+build/
+.bench/
+.video/
+__pycache__/
+*.pyc
+
+*.db
+tmp-*.db

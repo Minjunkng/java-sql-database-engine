@@ -1,0 +1,4 @@
+frames,rows,data_pages,page_reads,max_pinned
+2,9500,500,502,1
+8,9500,500,502,1
+64,9500,500,502,1

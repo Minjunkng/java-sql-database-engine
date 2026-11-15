@@ -1,0 +1,3 @@
+distribution,frames,result_rows,overflow_partitions,left_partition_pages,right_partition_pages,total_io
+uniform,4,500,3,"[9, 9, 9]","[9, 9, 9]",832
+skew40,4,40300,3,"[6, 16, 6]","[6, 16, 6]",767

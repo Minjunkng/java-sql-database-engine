@@ -1,0 +1,9 @@
+declared_source,trace,sha256,frames,policy,hits,misses,evictions,reads,writes,hit_rate
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,4,lru,0,1200,1196,1200,0,0.0
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,4,clock,0,1200,1196,1200,0,0.0
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,16,lru,1194,6,0,6,0,0.995
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,16,clock,1194,6,0,6,0,0.995
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,64,lru,1194,6,0,6,0,0.995
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,64,clock,1194,6,0,6,0,0.995
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,256,lru,1194,6,0,6,0,0.995
+synthetic,cycle6.txt,f648c8fdf093f61ff72a9225197cc9224c7df5d2a10b37cf97096f4e03c1e54b,256,clock,1194,6,0,6,0,0.995

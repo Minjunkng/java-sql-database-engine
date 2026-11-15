@@ -1,0 +1,4 @@
+schema,record_bytes,computed,measured
+Ints,12,255,255
+Short,13,240,240
+Long,206,19,19

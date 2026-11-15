@@ -1,0 +1,14 @@
+CREATE TABLE Emp (eid INT, name VARCHAR(20), did INT, age INT, salary INT);
+CREATE TABLE Dept (did INT, title VARCHAR(20), budget INT);
+INSERT INTO Emp VALUES (1, 'Ada', 10, 36, 90000);
+INSERT INTO Emp VALUES (2, 'Grace', 10, 42, 120000);
+INSERT INTO Emp VALUES (3, 'Edsger', 20, 38, 110000);
+INSERT INTO Dept VALUES (10, 'Engineering', 1500000);
+INSERT INTO Dept VALUES (20, 'Research', 2000000);
+ANALYZE Emp;
+ANALYZE Dept;
+SET frames = 4;
+SELECT e.name, d.title FROM Emp e JOIN Dept d ON e.did = d.did WHERE e.age > 30;
+SELECT did, COUNT(*) AS n, AVG(salary) AS avg_salary FROM Emp GROUP BY did HAVING COUNT(*) > 1 ORDER BY n DESC;
+EXPLAIN SELECT e.name FROM Emp e, Dept d WHERE e.did = d.did AND e.age > 35;
+EXPLAIN ANALYZE SELECT e.name, d.title FROM Emp e JOIN Dept d ON e.did = d.did;

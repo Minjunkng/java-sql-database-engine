@@ -1,4 +1,0 @@
-n,m,target_match_rate,measured_mean_matches_per_R,comparisons,output_tuples,median_wall_seconds
-8000,8000,0,0.0,64000000,0,0.020407203
-8000,8000,0.05,0.05,64000000,400,0.174658474
-8000,8000,1,1.0,64000000,8000,0.065057131

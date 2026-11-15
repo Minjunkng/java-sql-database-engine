@@ -1,0 +1,7 @@
+input_pages,frames,textbook_passes,actual_passes,initial_runs,page_reads,page_writes,peak_frames
+8,4,2,4,5,46,33,4
+32,4,3,6,18,245,195,4
+80,4,4,7,45,694,569,4
+32,8,2,2,6,105,67,8
+80,16,2,2,7,245,163,16
+80,32,2,2,3,242,162,32
