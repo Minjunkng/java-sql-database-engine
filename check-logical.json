@@ -1,1 +1,0 @@
-{"op":"sort","keys":[["Emp.age","desc"]],"child":{"op":"project","columns":["Emp.name"],"child":{"op":"scan","table":"Emp"}}}
