@@ -1,0 +1,1 @@
+{"op":"project","columns":["R.name","S.c"],"child":{"op":"select","condition":"(R.b = S.b) AND (R.a > 1)","child":{"op":"cross","left":{"op":"scan","table":"R"},"right":{"op":"scan","table":"S"}}}}

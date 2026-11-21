@@ -1,0 +1,1 @@
+{"n_tuples":3,"n_pages":1,"width":8.0,"buckets":2,"columns":{"b":{"ndv":2,"min":2,"max":4,"hist":[{"min":2,"max":2,"count":2,"ndv":1},{"min":4,"max":4,"count":1,"ndv":1}]},"c":{"ndv":3,"min":8,"max":10,"hist":[{"min":8,"max":9,"count":2,"ndv":2},{"min":10,"max":10,"count":1,"ndv":1}]}}}

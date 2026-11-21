@@ -1,0 +1,1 @@
+{"op": "group_by", "mode": 7, "child": {"op": "seqscan", "table": "R"}, "keys": ["R.b"], "aggregates": [["count", "*"]]}

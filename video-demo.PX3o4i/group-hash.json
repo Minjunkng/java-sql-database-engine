@@ -1,0 +1,33 @@
+{
+  "op": "group_by",
+  "mode": "hash",
+  "keys": [
+    "R.b"
+  ],
+  "aggregates": [
+    [
+      "count",
+      "*"
+    ],
+    [
+      "sum",
+      "R.a"
+    ],
+    [
+      "avg",
+      "R.a"
+    ],
+    [
+      "min",
+      "R.name"
+    ],
+    [
+      "max",
+      "R.name"
+    ]
+  ],
+  "child": {
+    "op": "seqscan",
+    "table": "R"
+  }
+}

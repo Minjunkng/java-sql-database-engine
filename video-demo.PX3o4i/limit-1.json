@@ -1,0 +1,12 @@
+{
+  "op": "limit",
+  "n": 1,
+  "child": {
+    "op": "filter",
+    "condition": "R.a > 0",
+    "child": {
+      "op": "seqscan",
+      "table": "R"
+    }
+  }
+}

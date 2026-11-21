@@ -1,0 +1,12 @@
+{
+  "op": "hash_join",
+  "condition": "Skew.k = R.b",
+  "left": {
+    "op": "seqscan",
+    "table": "Skew"
+  },
+  "right": {
+    "op": "seqscan",
+    "table": "R"
+  }
+}

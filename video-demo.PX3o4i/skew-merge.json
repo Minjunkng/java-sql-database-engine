@@ -1,0 +1,12 @@
+{
+  "op": "sort_merge_join",
+  "condition": "R.b = Skew.k",
+  "left": {
+    "op": "seqscan",
+    "table": "R"
+  },
+  "right": {
+    "op": "seqscan",
+    "table": "Skew"
+  }
+}

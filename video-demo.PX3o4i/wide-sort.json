@@ -1,0 +1,19 @@
+{
+  "op": "project",
+  "columns": [
+    "Wide.c0"
+  ],
+  "child": {
+    "op": "sort",
+    "keys": [
+      [
+        "Wide.c1020",
+        "asc"
+      ]
+    ],
+    "child": {
+      "op": "seqscan",
+      "table": "Wide"
+    }
+  }
+}

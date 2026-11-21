@@ -1,0 +1,1 @@
+{"op": "project", "columns": ["Large.k", "S.c"], "child": {"op": "select", "condition": "Large.k = 2", "child": {"op": "join", "condition": "Large.k = S.b", "left": {"op": "scan", "table": "Large"}, "right": {"op": "scan", "table": "S"}}}}
