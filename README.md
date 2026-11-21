@@ -1,6 +1,6 @@
 # COMP 3005 — Project 2 database system
 
-VIDEO WALKTHROUGH https://youtu.be/syV7SBq_T1w
+VIDEO WALKTHROUGH https://youtu.be/MrxQ4i-Aip0
 Note: these are mainly just an explanation through tests and implementation through CLI, the "meat" of the work is not shown, just that it runs, however I do show the functions albeit briefly.
 
 This extends the supplied Java Bonus 1 project with page storage, a bounded
