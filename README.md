@@ -1,13 +1,14 @@
-# COMP 3005 — Project 2 database system
+# Java SQL Database Engine
 
-VIDEO WALKTHROUGH https://youtu.be/MrxQ4i-Aip0
-Note: these are mainly just an explanation through tests and implementation through CLI, the "meat" of the work is not shown, just that it runs, however I do show the functions albeit briefly.
+An educational database engine for COMP 3005, extending an earlier Java
+relational algebra project. It reads and writes paged table data, runs SQL
+through a hand-written front end, and chooses query plans with a cost-based
+optimizer. The executor uses a pull model with bounded operators. The earlier
+relational algebra commands remain available.
 
-This extends the supplied Java Bonus 1 project with page storage, a bounded
-pull executor, a hand-written SQL front end, an optimizer, and a SQL shell.
-Java 17+ is the only runtime dependency. Python 3 runs the tests/measurements.
-There is no database library, parser generator, regex lexer, or pandas in the
-implementation. Existing Bonus 1 commands and tests remain available.
+Java 17 or later runs the engine. Python 3 runs the tests and measurements.
+See the [CLI walkthrough](https://youtu.be/MrxQ4i-Aip0) for a tour of the
+commands and test output.
 
 ## Build and run
 
